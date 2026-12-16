@@ -1,0 +1,1123 @@
+<!DOCTYPE html> 
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gadget Galaxy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #491105;
+            --bg-box:var(--bg-box);
+            --bg-navy: #893d3d;
+            --panel: #e3dad7;
+            --line: #111214;
+            --text: #000104;
+            --text-dim: #7bb3eb;
+            --violet: #8d86a8;
+            --cyan: #2a0e03;
+            --coral: #cb0505;
+            --radius: 14px;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background: var(--bg-deep);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        ::selection {
+            background: var(--violet);
+            color: #6f0606;
+        }
+        
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        h1,
+        h2,
+        h3,
+        .brand {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+        
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+        }
+        
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(5, 6, 26, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--line);
+        }
+        
+        .navbar {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 28px;
+            gap: 20px;
+        }
+        
+        .brand {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+            
+        .brand .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, var(--cyan), var(--violet));
+            box-shadow: 0 0 12px var(--cyan);
+        }
+        
+        nav.links {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            align-items: center ;
+        }
+        
+        nav.links button {
+            background: transparent;
+            color: var(--text-dim);
+            padding: 9px 14px;
+            border-radius: 999px;
+            font-size: 14.5px;
+            font-weight: 500;
+            transition: all .2s ease;
+        }
+        
+        nav.links button:hover {
+            color: var(--text);
+            background: var(--panel);
+        }
+        
+        nav.links button.active {
+            color: #05061a;
+            background: linear-gradient(135deg, var(--cyan), var(--violet));
+            font-weight: 600;
+        }
+        
+        .nav-icons {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .icon-btn {
+            position: relative;
+            background: var(--panel);
+            color: var(--text);
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            border: 1px solid var(--line);
+            transition: transform .15s ease, border-color .15s ease;
+        }
+        
+        .icon-btn:hover {
+            transform: translateY(-2px);
+            border-color: var(--violet);
+        }
+
+        .badge {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            background: var(--coral);
+            color: #901414;
+            font-size: 11px;
+            font-weight: 700;
+            min-width: 18px;
+            height: 18px;
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 4px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        .hero {
+            position:relative;
+            padding: 90px 28px 70px;
+            text-align: center;
+            overflow: hidden;
+            border-bottom: 1px solid var(--line);
+        }
+        
+        #starfield {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+        
+        .hero-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 760px;
+            margin: 0 auto;
+        }
+        
+        .eyebrow {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12.5px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--cyan);
+            border: 1px solid var(--line);
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin-bottom: 22px;
+            background: rgba(47, 230, 217, 0.06);
+        }
+        
+        .hero h1 {
+            font-size: clamp(34px, 6vw, 58px);
+            line-height: 1.08;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff 30%, var(--cyan) 65%, var(--violet) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 18px;
+        }
+        
+            .hero p {
+            color: var(--text-dim);
+            font-size: 17px;
+            max-width: 520px;
+            margin: 0 auto 32px;
+        }
+        
+        .hero-ctas {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 13px 26px;
+            border-radius: 11px;
+            font-weight: 600;
+            font-size: 15px;
+            transition: transform .15s ease, box-shadow .15s ease;
+        
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--violet), var(--cyan));
+            color: #05061a;
+            box-shadow: 0 8px 24px -8px rgba(124, 92, 255, 0.6);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn-ghost {
+            background: var(--panel);
+            color: var(--text);
+            border: 1px solid var(--line);
+        }
+        
+        .btn-ghost:hover {
+            border-color: var(--violet);
+        }
+        
+        .section {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 60px 28px;
+        }
+        
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 28px;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .section-head h2 {
+            font-size: 26px;
+            font-weight: 600;
+        }
+        
+        .section-head .sub {
+            color: var(--text-dim);
+            font-size: 14px;
+            margin-top: 6px;
+        }
+        
+        .cat-count {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--text-dim);
+            font-size: 13px;
+        }
+        <!--broadcasts-->
+        .cat-rail {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 14px;
+            margin-bottom: 10px;
+        }
+
+
+        .cat-card {       
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 20px 14px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cat-card::before {
+            content: '';
+            position: absolute;
+            inset: auto;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            border: 1px solid var(--line);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.4);
+            opacity: 0;
+            transition: all .3s ease;
+        }
+        
+        .cat-card:hover::before {
+            transform: translate(-50%, -50%) scale(1.4);
+            opacity: 1;
+            border-color: var(--cyan);
+        }
+        
+        .cat-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--violet);
+        }
+        
+        .cat-card.active {
+            border-color: var(--cyan);
+            box-shadow: 0 0 0 1px var(--cyan) inset;
+        }
+        
+        .cat-icon {
+            font-size: 26px;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .cat-name {
+            font-size: 13.5px;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            transition: transform .2s ease, border-color .2s ease;
+            position: relative;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--violet);
+        }
+         
+        .card-media {
+            height: 130px;
+            border-radius: 10px;
+            background: radial-gradient(circle at 30% 20%, rgba(124, 92, 255, 0.25), transparent 60%), var(--bg-navy);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 46px;
+            border: 1px solid var(--line);
+        }
+        .card-tag {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: var(--coral);
+            color: #ded7d7;
+            font-size: 11px;
+            font-weight: 700;   
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        .wish-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: rgba(5, 6, 26, 0.6);
+            border: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: var(--text-dim);
+            transition: all .15s ease;
+        }
+        
+        .wish-btn:hover {
+            border-color: var(--coral);
+            color: var(--coral);
+        }
+        
+        .wish-btn.active {
+            color: var(--coral);
+            border-color: var(--coral);
+            background: rgba(255, 107, 107, 0.1);
+        }
+        
+        .card-cat {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--cyan);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .card-name {
+            font-size: 15.5px;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+        
+        .card-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: auto;
+            padding-top: 6px;
+        }
+        
+        .card-price {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+            font-size: 16px;
+        }
+        
+        .card-price .old {
+            color: var(--text-dim);
+            text-decoration: line-through;
+            font-size: 12.5px;
+            margin-right: 6px;
+        }
+        
+        .add-btn {
+            background: var(--bg-navy);
+            color: var(--text);
+            border: 1px solid var(--line);
+            padding: 9px 14px;
+            border-radius: 9px;
+            font-size: 13.5px;
+            font-weight: 600;
+            transition: all .15s ease;
+        }
+        
+        .add-btn:hover {
+            background: linear-gradient(135deg, var(--violet), var(--cyan));
+            color: #05061a;
+            border-color: transparent;
+        }
+        
+        .add-btn.in-cart {
+            background: var(--cyan);
+            color: #05061a;
+            border-color: transparent;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-dim);
+            border: 1px dashed var(--line);
+            border-radius: var(--radius);
+        }
+        
+        .empty-state .icon {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+        
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 6, 26, 0.6);
+            backdrop-filter: blur(2px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .25s ease;
+            z-index: 200;
+        }
+
+        .overlay.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        
+        .drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            height: 100%;
+            width: 400px;
+            max-width: 92vw;
+            background: var(--bg-navy);
+            border-left: 1px solid var(--line);
+            z-index: 201;
+            transform: translateX(100%);
+            transition: transform .3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .drawer.show {
+            transform: translateX(0);
+        }
+        
+        .drawer-head {
+            padding: 22px 22px 16px;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .drawer-head h3 {
+            font-size: 19px;
+        }
+        
+        .close-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            color: var(--text);
+            font-size: 16px;
+        }
+        
+        .drawer-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 18px 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        
+        .drawer-item {
+            display: flex;
+            gap: 12px;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 12px;
+        }
+        
+        .drawer-item .di-media {
+            width: 56px;
+            height: 56px;
+            border-radius: 8px;
+            background: var(--bg-deep);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink:  0;
+            border: 1px solid var(--line);
+        }
+        
+        .di-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        
+        .di-name {
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .di-price {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            color: var(--cyan);
+        }
+                               
+        .di-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 4px;
+        }
+        
+        .qty-btn {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            background: var(--bg-deep);
+            border: 1px solid var(--line);
+            color: var(--text);
+            font-size: 13px;
+        }
+        
+        .qty-val {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            min-width: 16px;
+            text-align: center;
+        }
+           
+        .remove-link {
+            color: var(--coral);
+            font-size: 12px;
+            margin-left: auto;
+            font-weight: 600;
+        }
+        
+        .drawer-footer {
+            border-top: 1px solid var(--line);
+            padding: 18px 22px 22px;
+        }
+        
+        .total-row { 
+            display: flex;
+            justify-content: space-between;
+            font-size: 15px;
+            margin-bottom: 14px;
+        }
+        
+        .total-row .amt {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 19px;
+            color: var(--cyan);
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 14px;
+            border-radius: 11px;
+            font-weight: 700;
+            font-size: 15px;
+            background: linear-gradient(135deg, var(--violet), var(--cyan));
+            color: #05061a;
+        }
+        
+        .toast {
+            position: fixed;
+            bottom: 26px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: var(--panel);
+            border: 1px solid var(--violet);
+            color: var(--text);
+            padding: 13px 22px;
+            border-radius: 11px;
+            font-size: 14px;
+            font-weight: 500;
+            z-index: 300;
+            opacity: 0;
+            pointer-events: none;
+            transition: all .25s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+        
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 36px 28px;
+            text-align: center;
+            color: var(--text-dim);
+            font-size: 13px;
+        }
+        
+        footer .brand {
+            justify-content: center;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+        
+        @media (max-width:980px) {
+            .cat-rail {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            nav.links { 
+                display: none;
+            }
+        }
+        
+        @media (max-width:560px) {
+            .cat-rail {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .navbar {
+                padding: 14px 16px;
+            }
+        }
+        
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                transition: none !important;
+                animation: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="navbar">
+            <div class="brand"><span class="dot"></span>Gadget Galaxy</div>
+            <nav class="links" id="navLinks">
+                <button data-cat="all" class="active">Home</button>
+                <button data-cat="mobiles">Mobiles</button>
+                <button data-cat="laptops">Laptops</button>
+                <button data-cat="audio">Audio</button>
+                <button data-cat="wearables">Wearables</button>
+                <button data-cat="accessories">Accessories</button>
+            </nav>
+            <div class="nav-icons">
+                <button class="icon-btn" id="wishlistBtn" title="Wishlist">
+                    ♡ <span class="badge" id="wishBadge" style="display:none;">0</span>
+                </button>
+                <button class="icon-btn" id="cartBtn" title="Cart">
+                    🛒 <span class="badge" id="cartBadge" style="display:none;">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <section class="hero">
+        <canvas id="starfield"></canvas>
+        <div class="hero-inner">
+            <span class="eyebrow">// orbit. discover. unbox.</span>
+            <h1>Every gadget in the galaxy, one launchpad away.</h1>
+            <p>Phones, laptops, audio, wearables and accessories — curated, compared, and ready for lift-off to your
+                doorstep.</p>
+            <div class="hero-ctas">
+                <button class="btn btn-primary" onclick="scrollToShop()">Start Exploring</button>
+                <button class="btn btn-ghost" onclick="filterCategory('mobiles')">Shop Mobiles</button>
+            </div>
+        </div>
+    </section>
+    
+    <div class="section" id="shop">
+        <div class="section-head">
+            <div>
+                <h2>Browse the galaxy</h2>
+                <div class="sub">Pick a category or explore everything at once</div>
+            </div>
+            <div class="cat-count mono" id="resultCount"></div>
+        </div>
+        
+        <div class="cat-rail" id="catRail">
+            <div class="cat-card active" data-cat="all">
+                <div class="cat-icon">✦</div>
+                <div class="cat-name">All Stuff</div>
+            </div>
+            <div class="cat-card" data-cat="mobiles">
+                <div class="cat-icon">📱</div>
+                <div class="cat-name">Mobiles</div>
+            </div>
+            <div class="cat-card" data-cat="laptops">
+                <div class="cat-icon">💻</div>
+                <div class="cat-name">Laptops</div>
+            </div>
+            <div class="cat-card" data-cat="audio">
+                <div class="cat-icon">🎧</div>
+                <div class="cat-name">Audio</div>
+            </div>
+            <div class="cat-card" data-cat="wearables">
+                <div class="cat-icon">⌚</div>
+                <div class="cat-name">Wearables</div>
+            </div>
+            <div class="cat-card" data-cat="accessories">
+                <div class="cat-icon">🔌</div>
+                <div class="cat-name">Accessories</div>
+            </div>
+        </div>
+    </div>
+     
+    <div class="section" style="padding-top:0;">
+        <div class="grid" id="productGrid"></div>
+    </div>
+    
+    <div class="drawer" id="wishlistDrawer">
+        <div class="drawer-head">
+            <h3>Your Wishlist</h3>
+            <button class="close-btn" onclick="closeDrawers()">✕</button>
+        </div>
+        <div class="drawer-body" id="wishlistBody"></div>
+    </div>
+
+    <div class="drawer" id="cartDrawer">
+        <div class="drawer-head">
+            <h3>Your Cart</h3>
+            <button class="close-btn" onclick="closeDrawers()">✕</button>
+        </div>
+        <div class="drawer-body" id="cartBody"></div>
+        <div class="drawer-footer" id="cartFooter" style="display:none;">
+            <div class="total-row"><span>Total</span><span class="amt mono" id="cartTotal">$0</span></div>
+            <button class="checkout-btn" onclick="checkout()">Checkout</button>
+        </div>
+    </div>
+    
+    <div class="overlay" id="overlay" onclick="closeDrawers()"></div>
+    <div class="toast" id="toast"></div>
+    
+    <footer>
+        <div class="brand"><span class="dot"></span>Gadget Galaxy</div>
+        <div>Your one-stop launchpad for phones, laptops, audio &amp; more.</div>
+    </footer>
+    
+    <script>
+        const PRODUCTS = [
+            { id: 1, name: "Nova X12 Smartphone", cat: "mobiles", icon: "📱", price: 699, old: 799, tag: "SALE" },
+            { id: 2, name: "Pulse Mini 5G", cat: "mobiles", icon: "📲", price: 449 },
+            { id: 3, name: "Orbit Fold Phone", cat: "mobiles", icon: "📱", price: 1199 },
+            { id: 4, name: "Comet Lite Phone", cat: "mobiles", icon: "📱", price: 299 },
+            { id: 5, name: "StarBook Pro 14", cat: "laptops", icon: "💻", price: 1399, old: 1599, tag: "SALE" },
+            { id: 6, name: "AstroAir 13", cat: "laptops", icon: "💻", price: 999, tag: "25% OFF" },
+            { id: 7, name: "Quantum Book G3", cat: "laptops", icon: "💻", price: 1799 },
+            { id: 8, name: "Nebula Chromebook", cat: "laptops", icon: "💻", price: 399 },
+            { id: 9, name: "VoidBuds Pro", cat: "audio", icon: "🎧", price: 179, tag: "BOGOF"},  
+            { id: 10, name: "Cosmo Over-Ear ANC", cat: "audio", icon: "🎧", price: 249, old: 299, tag: "1 LEFT" },
+            { id: 11, name: "Meteor Mini Speaker", cat: "audio", icon: "🔊", price: 59 },
+            { id: 12, name: "Galaxy SoundBar 200", cat: "audio", icon: "🔊", price: 329, tag: "10% OFF" },
+            { id: 13, name: "OrbitWatch SE", cat: "wearables", icon: "⌚", price: 229 },
+            { id: 14, name: "PulseBand Fit 3", cat: "wearables", icon: "⌚", price: 89 },
+            { id: 15, name: "AuraRing Health", cat: "wearables", icon: "💍", price: 319, tag: "NEW" },
+            { id: 16, name: "StarCharge 65W GaN", cat: "accessories", icon: "🔌", price: 39 },
+            { id: 17, name: "Cosmic Cable Kit", cat: "accessories", icon: "🔗", price: 19 },
+            { id: 18, name: "Nova Wireless Mouse", cat: "accessories", icon: "🖱️", price: 29, tag: "2 LEFT" },
+            { id: 19, name: "Orbit Mechanical Keyboard", cat: "accessories", icon: "⌨️", price: 99 },
+            { id: 20, name: "Halo Power Bank 20K", cat: "accessories", icon: "🔋", price: 49 },
+            { id: 21, name: "Lunar VR Headset", cat: "accessories", icon: "🕶️", price: 399, tag: "NEW" },
+            { id: 22, name: "Comet Dash Earbuds", cat: "audio", icon: "🎧", price: 129 },
+            { id: 23, name: "AstroPad Drawing Tablet", cat: "accessories", icon: "🖌️", price: 249, tag: "BOGOF" },
+            { id: 24, name: "Nebula Smart Glasses", cat: "wearables", icon: "🕶️", price: 499 },
+            { id: 25, name: "Quantum Docking Station", cat: "accessories", icon: "🔌", price: 89 }
+       
+        ];
+        
+        const state = {
+            category: "all",
+            wishlist: new Set(),
+            cart: new Map()
+        };
+        
+        const grid = document.getElementById('productGrid');
+        const resultCount = document.getElementById('resultCount');
+        
+        function renderGrid() {
+            const list = state.category === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.cat === state.category);
+            resultCount.textContent = `${list.length} item${list.length !== 1 ? 's' : ''}`;
+            grid.innerHTML = '';
+            if (list.length === 0) {
+                grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><div class="icon">🛰️</div>No items in this category yet.</div>`;
+                return;
+            }
+            list.forEach(p => {
+                const isWished = state.wishlist.has(p.id);
+                const inCart = state.cart.has(p.id);
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+      ${p.tag ? `<div class="card-tag">${p.tag}</div>` : ''}
+      <button class="wish-btn ${isWished ? 'active' : ''}" data-id="${p.id}" title="Add to wishlist">${isWished ? '♥' : '♡'}</button>
+      <div class="card-media">${p.icon}</div>
+      <div class="card-cat">${p.cat}</div>
+      <div class="card-name">${p.name}</div>
+      <div class="card-bottom">
+        <div class="card-price mono">${p.old ? `<span class="old">$${p.old}</span>` : ''}$${p.price}</div>
+        <button class="add-btn ${inCart ? 'in-cart' : ''}" data-id="${p.id}">${inCart ? 'In Cart ✓' : 'Add'}</button>
+      </div>
+    `;
+                grid.appendChild(card);
+            });
+        }
+         
+        function filterCategory(cat) {
+            state.category = cat;
+            document.querySelectorAll('.cat-card').forEach(c => c.classList.toggle('active', c.dataset.cat === cat));
+            document.querySelectorAll('#navLinks button').forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
+            renderGrid();
+        }
+        document.getElementById('catRail').addEventListener('click', e => {
+            const el = e.target.closest('.cat-card');
+            if (el) filterCategory(el.dataset.cat);
+        });
+        document.getElementById('navLinks').addEventListener('click', e => {
+            const el = e.target.closest('button');
+            if (el) { filterCategory(el.dataset.cat); scrollToShop(); }
+        });
+        function scrollToShop() { document.getElementById('shop').scrollIntoView({ behavior: 'smooth' }); }
+        
+        grid.addEventListener('click', e => {
+            const wishBtn = e.target.closest('.wish-btn');
+            const addBtn = e.target.closest('.add-btn');
+
+            if (wishBtn) {
+                const id = Number(wishBtn.dataset.id);
+                if (state.wishlist.has(id)) { state.wishlist.delete(id); showToast('Removed from wishlist ♡'); }
+                else { state.wishlist.add(id); showToast('Added to wishlist ♥'); }
+                renderGrid(); renderWishlist(); updateBadges();
+            }
+            if (addBtn) {
+                const id = Number(addBtn.dataset.id);
+                const qty = state.cart.get(id) || 0;
+                state.cart.set(id, qty  + 1 );
+                showToast('Added to cart 🛒');
+                renderGrid(); renderCart(); updateBadges();
+            }
+        });     
+         
+        function updateBadges() {
+            const wishBadge = document.getElementById('wishBadge');
+            const cartBadge = document.getElementById('cartBadge');
+            const wCount = state.wishlist.size;
+            let cCount = 0; state.cart.forEach(q => cCount += q);
+            wishBadge.style.display = wCount ? 'flex' : 'none';
+            wishBadge.textContent = wCount;
+            cartBadge.style.display = cCount ? 'flex' : 'none';
+            cartBadge.textContent = cCount;
+        }
+        function renderWishlist() {
+            const body = document.getElementById('wishlistBody');
+            const items = PRODUCTS.filter(p => state.wishlist.has(p.id));
+            if (items.length === 0) {
+                body.innerHTML = `<div class="empty-state"><div class="icon">🌌</div>Your wishlist is empty.<br>Tap the heart on any item to save it here.</div>`;
+                return;
+            }
+            body.innerHTML = items.map(p => `
+    <div class="drawer-item">
+      <div class="di-media">${p.icon}</div>
+      <div class="di-info">
+        <div class="di-name">${p.name}</div>
+        <div class="di-price">$${p.price}</div>
+        <div class="di-actions">
+          <button class="add-btn" style="padding:6px 12px; font-size:12.5px;" data-id="${p.id}" data-action="move">Move to cart</button>
+          <span class="remove-link" data-id="${p.id}" data-action="unwish">Remove</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+        }
+        document.getElementById('wishlistBody').addEventListener('click', e => {
+            const t = e.target.closest('[data-action]');
+            if (!t) return;
+            const id = Number(t.dataset.id);
+            if (t.dataset.action === 'unwish') { state.wishlist.delete(id); showToast('Removed from wishlist'); }
+            if (t.dataset.action === 'move') {
+                state.cart.set(id, (state.cart.get(id) || 0) + 1);
+                state.wishlist.delete(id);
+                showToast('Moved to cart 🛒');
+            }
+            renderWishlist(); renderGrid(); renderCart(); updateBadges();
+        });
+        
+        function renderCart() {
+            const body = document.getElementById('cartBody');
+            const footer = document.getElementById          ('cartFooter');
+            const ids = [...state.cart.keys()];
+            if (ids.length === 0) {
+                body.innerHTML = `<div class="empty-state"><div class="icon">🚀</div>Your cart is empty.<br>Add some gadgets to launch checkout.</div>`;
+                footer.style.display = 'none';
+                return;
+            }
+            footer.style.display = 'block';
+            let total = 0;
+            body.innerHTML = ids.map(id => {
+                const p = PRODUCTS.find(pr => pr.id === id);
+                const qty = state.cart.get(id);
+                total += p.price * qty;
+                return `
+      <div class="drawer-item">
+        <div class="di-media">${p.icon}</div>
+        <div class="di-info">
+          <div class="di-name">${p.name}</div>
+          <div class="di-price">$${p.price}</div>
+          <div class="di-actions">
+            <button class="qty-btn" data-id="${p.id}" data-action="dec">−</button>
+            <span class="qty-val">${qty}</span>
+            <button class="qty-btn" data-id="${p.id}" data-action="inc">+</button>
+            <span class="remove-link" data-id="${p.id}" data-action="remove">Remove</span>
+          </div>
+        </div>
+      </div>
+    `;
+            }).join('');
+            document.getElementById('cartTotal').textContent = `$${total.toLocaleString()}`;
+        }
+        document.getElementById('cartBody').addEventListener('click', e => {
+            const t = e.target.closest('[data-action]');
+            if (!t) return;
+            const id = Number(t.dataset.id);
+            const qty = state.cart.get(id) || 0;
+            if (t.dataset.action === 'inc') state.cart.set(id, qty + 1);
+            if (t.dataset.action === 'dec') {
+                if (qty <= 1) state.cart.delete(id); else state.cart.set(id, qty - 1);
+            }
+            if (t.dataset.action === 'remove') state.cart.delete(id);
+            renderCart(); renderGrid(); updateBadges();
+        });
+        function checkout() {
+            if (state.cart.size === 0) return;
+            showToast('🚀 Order launched! (demo checkout)');
+            state.cart.clear();
+            renderCart(); renderGrid(); updateBadges(); closeDrawers();
+        }
+        
+        const overlay = document.getElementById('overlay');
+        function openDrawer(id) {
+            closeDrawers();
+            document.getElementById(id).classList.add('show');
+            overlay.classList.add('show');
+        }
+        function closeDrawers() {
+            document.querySelectorAll('.drawer').forEach(d => d.classList.remove('show'));
+            overlay.classList.remove('show');
+        }
+        document.getElementById('wishlistBtn').addEventListener('click', () => { renderWishlist(); openDrawer('wishlistDrawer'); });
+        document.getElementById('cartBtn').addEventListener('click', () => { renderCart(); openDrawer('cartDrawer'); });
+        
+        let toastTimer;
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
+        }
+        
+        const canvas = document.getElementById('starfield');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+        function initStars() {
+            const heroRect = canvas.parentElement.getBoundingClientRect();
+            canvas.width = heroRect.width;
+            canvas.height = heroRect.height;
+            const count = Math.floor((canvas.width * canvas.height) / 6000);
+            stars = Array.from({ length: count }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 1.4 + 0.3,
+                a: Math.random() * 0.6 + 0.2,
+                speed: Math.random() * 0.15 + 0.02
+            }));
+        }
+        function drawStars() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            stars.forEach(s => {
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(237,239,251,${s.a})`;
+                ctx.fill();
+                s.y += s.speed;
+                if (s.y > canvas.height) s.y = 0;
+            });
+            requestAnimationFrame(drawStars);
+        }
+        initStars();
+        drawStars();
+        window.addEventListener('resize', initStars);
+        
+        renderGrid();
+        renderWishlist();
+        renderCart();
+        updateBadges();
+    </script>
+</body>
+
+</html>
